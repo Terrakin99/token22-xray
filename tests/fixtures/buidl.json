@@ -1,0 +1,61 @@
+{
+  "name": "buidl",
+  "address": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
+  "fetchedAt": "2026-12-06T01:47:28.240Z",
+  "rpcUrl": "https://solana-rpc.publicnode.com",
+  "slot": 478001431,
+  "epoch": 1106,
+  "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "lamports": 4746720,
+  "space": 554,
+  "base64": "AQAAAIuNwclhyyikl6wagK3KJQkGajAoERlI0foLlK8igA2p8HNsdpVUAQAGAQEAAACLjcHJYcsopJesGoCtyiUJBmowKBEZSNH6C5SvIoANqQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARIAQACLjcHJYcsopJesGoCtyiUJBmowKBEZSNH6C5SvIoANqe1ZZINGHG/GcxTLRSrt2ISZ3vHmQrDGc1aQmvp1Sk9FAwAgAIuNwclhyyikl6wagK3KJQkGajAoERlI0foLlK8igA2pDgBAAIuNwclhyyikl6wagK3KJQkGajAoERlI0foLlK8igA2p3OGCBPvTUy1zNyJWyyHAeCkqfb5QYVzeXrvhPjNZ8wUMACAAi43ByWHLKKSXrBqArcolCQZqMCgRGUjR+guUryKADakTALAAi43ByWHLKKSXrBqArcolCQZqMCgRGUjR+guUryKADantWWSDRhxvxnMUy0Uq7diEmd7x5kKwxnNWkJr6dUpPRTIAAABCbGFja1JvY2sgVVNEIEluc3RpdHV0aW9uYWwgRGlnaXRhbCBMaXF1aWRpdHkgRnVuZAUAAABCVUlETCkAAABodHRwczovL21ldGFkYXRhLnNlY3VyaXRpemUuaW8vYnVpZGwuanNvbgAAAAA=",
+  "jsonParsed": {
+    "info": {
+      "decimals": 6,
+      "extensions": [
+        {
+          "extension": "metadataPointer",
+          "state": {
+            "authority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+            "metadataAddress": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr"
+          }
+        },
+        {
+          "extension": "mintCloseAuthority",
+          "state": {
+            "closeAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ"
+          }
+        },
+        {
+          "extension": "transferHook",
+          "state": {
+            "authority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+            "programId": "FsE8mCJyvgMzqJbfHbJQm3iuf3cRZC6n2vZi1Q8rQCy2"
+          }
+        },
+        {
+          "extension": "permanentDelegate",
+          "state": {
+            "delegate": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ"
+          }
+        },
+        {
+          "extension": "tokenMetadata",
+          "state": {
+            "additionalMetadata": [],
+            "mint": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
+            "name": "BlackRock USD Institutional Digital Liquidity Fund",
+            "symbol": "BUIDL",
+            "updateAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+            "uri": "https://metadata.securitize.io/buidl.json"
+          }
+        }
+      ],
+      "freezeAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+      "isInitialized": true,
+      "mintAuthority": "APm3MWbXfMMKAWgsDVnxcAGbLjvRxubPu1A8a5SA2kbJ",
+      "supply": "374475890390000"
+    },
+    "type": "mint"
+  }
+}

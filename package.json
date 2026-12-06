@@ -1,0 +1,19 @@
+{
+  "name": "token22-xray",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-local Solana Token-2022 TLV decoder, ExtraAccountMetaList PDA resolver, risk scorecard, and @solana/kit v2 code generator.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "fetch-fixtures": "node scripts/fetch-fixtures.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "usdc_legacy",
+  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "fetchedAt": "2026-12-06T01:47:29.659Z",
+  "rpcUrl": "https://solana-rpc.publicnode.com",
+  "slot": 478001438,
+  "epoch": 1106,
+  "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "lamports": 564000105209,
+  "space": 82,
+  "base64": "AQAAAJj+huiNm+Lqi8HMpIeLKYjCQPUrhCS/tA7Rot3LXhmbmceJikjdHAAGAQEAAABicKqKWcWUBbRShshncubNEm6bil06OFNtN/e0FOi2Zw==",
+  "jsonParsed": {
+    "info": {
+      "decimals": 6,
+      "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+      "isInitialized": true,
+      "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "supply": "8124602979567513"
+    },
+    "type": "mint"
+  }
+}

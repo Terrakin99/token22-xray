@@ -1,0 +1,42 @@
+{
+  "name": "bern",
+  "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+  "fetchedAt": "2026-12-06T01:47:28.858Z",
+  "rpcUrl": "https://solana-rpc.publicnode.com",
+  "slot": 478001434,
+  "epoch": 1106,
+  "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "lamports": 10574126742,
+  "space": 278,
+  "base64": "AAAAAF6FlBDp84quKJTnIC3eZq7d8SbOoKlPCfCAsA30E9mWjQo0vsRVAAAFAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAbACeKux3o+tagQ3C+8+h6rzjZF5OhOga4vLWDtM8fM7af54q7Hej61qBDcL7z6HqvONkXk6E6Bri8tYO0zx8ztp/GwujgQAAAABwAgAAAAAAAACg3sWtyTU2pAG6AgAAAAAAAACg3sWtyTU2DQE=",
+  "jsonParsed": {
+    "info": {
+      "decimals": 5,
+      "extensions": [
+        {
+          "extension": "transferFeeConfig",
+          "state": {
+            "newerTransferFee": {
+              "epoch": 698,
+              "maximumFee": 3906250000000000000,
+              "transferFeeBasisPoints": 269
+            },
+            "olderTransferFee": {
+              "epoch": 624,
+              "maximumFee": 3906250000000000000,
+              "transferFeeBasisPoints": 420
+            },
+            "transferFeeConfigAuthority": "BeRNwDN8aGHvxYRVhNyMkF1wsxuEeceux2xn5deFWyEe",
+            "withdrawWithheldAuthority": "BeRNwDN8aGHvxYRVhNyMkF1wsxuEeceux2xn5deFWyEe",
+            "withheldAmount": 2174946075
+          }
+        }
+      ],
+      "freezeAuthority": null,
+      "isInitialized": true,
+      "mintAuthority": null,
+      "supply": "94303493032589"
+    },
+    "type": "mint"
+  }
+}

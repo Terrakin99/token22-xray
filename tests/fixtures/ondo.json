@@ -1,0 +1,79 @@
+{
+  "name": "ondo",
+  "address": "DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo",
+  "fetchedAt": "2026-12-06T01:47:29.260Z",
+  "rpcUrl": "https://solana-rpc.publicnode.com",
+  "slot": 478001435,
+  "epoch": 1106,
+  "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "lamports": 5491440,
+  "space": 661,
+  "base64": "AQAAAIDN+V3tTSNwlENXrqyVggTjy5tukmIsnoBRuggfXn9mDbs3US4AAAAJAQEAAACt4bUwuD5Vr2NiuIr/smT8bDMHAhzmi1q9Norx+uhaiQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARkAOACAzfld7U0jcJRDV66slYIE48ubbpJiLJ6AUboIH15/ZgAAAAAAAPA/ox/SagAAAAAAAAAAAADwPxIAQACAzfld7U0jcJRDV66slYIE48ubbpJiLJ6AUboIH15/ZgNBkocSKhorRpOcVY9gKwvI0o3AVXStKwXA9vKk7NGKGgAhAIDN+V3tTSNwlENXrqyVggTjy5tukmIsnoBRuggfXn9mAAYAAQABBABBAIDN+V3tTSNwlENXrqyVggTjy5tukmIsnoBRuggfXn9mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgBAAIDN+V3tTSNwlENXrqyVggTjy5tukmIsnoBRuggfXn9mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATALgAgM35Xe1NI3CUQ1eurJWCBOPLm26SYiyegFG6CB9ef2YDQZKHEioaK0aTnFWPYCsLyNKNwFV0rSsFwPbypOzRiiMAAABJbnR1aXRpdmUgTWFjaGluZXMgKE9uZG8gVG9rZW5pemVkKQYAAABMVU5Sb24/AAAAaHR0cHM6Ly9hcHAub25kby5maW5hbmNlL2FwaS92Mi9hc3NldHMvTFVOUm9uL3NvbF9tZXRhZGF0YS5qc29uAAAAAA==",
+  "jsonParsed": {
+    "info": {
+      "decimals": 9,
+      "extensions": [
+        {
+          "extension": "scaledUiAmountConfig",
+          "state": {
+            "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "multiplier": "1",
+            "newMultiplier": "1",
+            "newMultiplierEffectiveTimestamp": 1792155555
+          }
+        },
+        {
+          "extension": "metadataPointer",
+          "state": {
+            "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "metadataAddress": "DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo"
+          }
+        },
+        {
+          "extension": "pausableConfig",
+          "state": {
+            "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "paused": false
+          }
+        },
+        {
+          "extension": "defaultAccountState",
+          "state": {
+            "accountState": "initialized"
+          }
+        },
+        {
+          "extension": "confidentialTransferMint",
+          "state": {
+            "auditorElgamalPubkey": null,
+            "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "autoApproveNewAccounts": false
+          }
+        },
+        {
+          "extension": "transferHook",
+          "state": {
+            "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "programId": null
+          }
+        },
+        {
+          "extension": "tokenMetadata",
+          "state": {
+            "additionalMetadata": [],
+            "mint": "DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo",
+            "name": "Intuitive Machines (Ondo Tokenized)",
+            "symbol": "LUNRon",
+            "updateAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+            "uri": "https://app.ondo.finance/api/v2/assets/LUNRon/sol_metadata.json"
+          }
+        }
+      ],
+      "freezeAuthority": "Chm9dcASBc9C54FGxcSRGv9qC998TueQqr5XzGZkEVCc",
+      "isInitialized": true,
+      "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+      "supply": "198931102477"
+    },
+    "type": "mint"
+  }
+}

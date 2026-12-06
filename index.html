@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token22 X-Ray | Solana Token-2022 Mint &amp; Transfer Hook Inspector</title>
+    <meta
+      name="description"
+      content="Inspect Solana Token-2022 mint TLV extensions, resolve ExtraAccountMetaList PDAs, audit silent integration risks, and generate @solana/kit v2 code directly in your browser."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand" aria-label="Token22 X-Ray home">
+          <svg
+            class="brand-mark"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.75" />
+            <path d="M7 8H17M7 12H13M7 16H17" stroke="#2DD4BF" stroke-width="1.75" stroke-linecap="round" />
+            <circle cx="16.5" cy="12" r="1.5" fill="#2DD4BF" />
+          </svg>
+          <span class="brand-name">Token22 X-Ray</span>
+        </a>
+
+        <div class="topbar-controls">
+          <div class="segmented" role="group" aria-label="Solana cluster">
+            <button type="button" class="seg-btn active" data-cluster="mainnet">Mainnet</button>
+            <button type="button" class="seg-btn" data-cluster="devnet">Devnet</button>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="ghost-btn"
+            aria-label="Switch color theme"
+          >
+            Light theme
+          </button>
+
+          <a
+            class="ghost-link"
+            href="https://github.com/Terrakin99/token22-xray"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container workspace">
+      <section class="inspector-panel" aria-label="Mint address inspector">
+        <div class="inspector-head">
+          <h1 class="page-title">Inspect any Solana Token-2022 mint in your browser</h1>
+          <p class="page-subtitle">
+            Paste a Mainnet or Devnet mint to decode its TLV extensions, resolve Transfer Hook ExtraAccountMetaList PDAs, check custody risks, and copy @solana/kit v2 code.
+          </p>
+        </div>
+
+        <form id="inspect-form" class="search-row" novalidate>
+          <label class="sr-only" for="mint-input">Solana mint address</label>
+          <input
+            id="mint-input"
+            class="mint-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Paste a Mainnet or Devnet Token-2022 mint address..."
+          />
+          <button type="submit" id="inspect-btn" class="primary-btn">Inspect mint</button>
+        </form>
+
+        <div class="toolbar-row">
+          <div class="preset-group" role="group" aria-label="Mainnet presets">
+            <span class="toolbar-label">Mainnet presets:</span>
+            <div id="preset-buttons" class="preset-buttons"></div>
+          </div>
+
+          <button
+            type="button"
+            id="rpc-toggle"
+            class="ghost-btn rpc-toggle"
+            aria-expanded="false"
+            aria-controls="rpc-drawer"
+          >
+            Custom RPC
+          </button>
+        </div>
+
+        <div id="rpc-drawer" class="rpc-drawer" hidden>
+          <label class="rpc-label" for="custom-rpc-input">Custom Solana RPC URL (optional)</label>
+          <div class="rpc-input-row">
+            <input
+              id="custom-rpc-input"
+              class="mint-input rpc-input"
+              type="url"
+              spellcheck="false"
+              placeholder="https://mainnet.helius-rpc.com/?api-key=..."
+            />
+            <button type="button" id="apply-rpc-btn" class="ghost-btn">Apply and reload</button>
+            <button type="button" id="clear-rpc-btn" class="ghost-btn">Reset</button>
+          </div>
+          <p class="rpc-hint">
+            Default Mainnet fallback pool uses CORS-ready public endpoints (solana-rpc.publicnode.com, solana.leorpc.com).
+          </p>
+        </div>
+
+        <div id="status-bar" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <div id="results-root" class="results-root"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Runs locally in your browser via Solana JSON-RPC. No server, no analytics, MIT licensed.</span>
+        <span>Built by Terrakin (@Terrakin9)</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
