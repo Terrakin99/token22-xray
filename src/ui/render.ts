@@ -141,11 +141,29 @@ function renderExtensionRows(ext: DecodedExtension): Array<[string, string]> {
         ['Member Address', renderCopyableAddress(p.data.memberAddress)],
       ];
     case 'confidentialMintBurn':
-      return [['Authority', renderCopyableAddress(p.data.authority)]];
+      return [
+        [
+          'Supply ElGamal Pubkey',
+          p.data.supplyElgamalPubkeyHex
+            ? `<code class="mono">${escapeHtml(p.data.supplyElgamalPubkeyHex.slice(0, 24))}...</code>`
+            : '<span class="muted">None</span>',
+        ],
+        [
+          'Confidential Supply (64B)',
+          `<code class="mono">${escapeHtml(p.data.confidentialSupplyHex.slice(0, 24))}...</code>`,
+        ],
+        [
+          'Pending Burn (64B)',
+          p.data.pendingBurnHex
+            ? `<code class="mono">${escapeHtml(p.data.pendingBurnHex.slice(0, 24))}...</code>`
+            : '<span class="muted">Empty</span>',
+        ],
+      ];
     case 'scaledUiAmountConfig':
       return [
         ['Authority', renderCopyableAddress(p.data.authority)],
-        ['Current Multiplier', String(p.data.multiplier)],
+        ['Effective Multiplier', String(p.data.effectiveMultiplier)],
+        ['Base Multiplier', String(p.data.multiplier)],
         ['New Multiplier', String(p.data.newMultiplier)],
         [
           'Effective Timestamp',
@@ -157,6 +175,8 @@ function renderExtensionRows(ext: DecodedExtension): Array<[string, string]> {
         ['Pause Authority', renderCopyableAddress(p.data.authority)],
         ['Currently Paused', String(p.data.paused)],
       ];
+    case 'permissionedBurn':
+      return [['Burn Authority', renderCopyableAddress(p.data.authority)]];
     case 'unknown':
       return [['Note', escapeHtml(p.data.note)]];
   }

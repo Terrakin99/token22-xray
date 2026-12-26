@@ -45,7 +45,7 @@ export const MAINNET_PRESETS: MintPreset[] = [
   {
     id: 'ondo',
     label: 'Ondo RWA',
-    ticker: 'IMon',
+    ticker: 'LUNRon',
     cluster: 'mainnet',
     address: 'DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo',
     note: 'Ondo tokenized equity, Pausable + ScaledUiAmount + DefaultAccountState',

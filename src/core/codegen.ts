@@ -53,18 +53,23 @@ export function generateSolanaKitCode(
       return `    // #${entry.txAccountIndex} (${entry.kindLabel}): resolve ${entry.ruleSummary}\n    // { address: resolvedAccount${entry.index}, role: ${role} },`;
     });
 
+    const hookWarning =
+      hookInspection?.status === 'missing-pda' || hookInspection?.status === 'decode-error'
+        ? `// WARNING: ExtraAccountMetaList PDA status is '${hookInspection.status}'. Verify required hook accounts with the issuer before sending.\n`
+        : '';
+
     return `
 // Active Transfer Hook detected: ${transferHook.programId}
 // ExtraAccountMetaList PDA: ${hookInspection?.pdaAddress ?? 'derive ["extra-account-metas", mint]'}
-const HOOK_PROGRAM_ID = address('${transferHook.programId}');
-const EXTRA_ACCOUNT_META_LIST_PDA = address('${hookInspection?.pdaAddress ?? 'EXTRA_META_LIST_PDA'}');
+${hookWarning}const HOOK_PROGRAM_ID = address('${transferHook.programId}');
+const EXTRA_ACCOUNT_META_LIST_PDA = address('${hookInspection?.pdaAddress ?? '11111111111111111111111111111111'}');
 
-// Pre-resolved static/deterministic accounts from on-chain ExtraAccountMetaList (${entries.length} entries):
+// Pre-resolved accounts in canonical SPL transfer-hook order ([...extraAccounts, hookProgram, extraAccountMetaListPda]):
 const hookExtraAccounts = [
   ...baseTransferIx.accounts,
-  { address: EXTRA_ACCOUNT_META_LIST_PDA, role: AccountRole.READONLY },
-  { address: HOOK_PROGRAM_ID, role: AccountRole.READONLY },
 ${lines.join('\n')}
+  { address: HOOK_PROGRAM_ID, role: AccountRole.READONLY },
+  { address: EXTRA_ACCOUNT_META_LIST_PDA, role: AccountRole.READONLY },
 ];`;
   })();
 
@@ -176,7 +181,7 @@ ${
 }
 `;
 
-  const inspectCode = `// Fetch and inspect ${label} using @solana/kit (v2)
+const inspectCode = `// Fetch and inspect ${label} using @solana/kit (v2)
 import { address, createSolanaRpc } from '@solana/kit';
 import { fetchMint } from '${programPkg}';
 
@@ -187,8 +192,7 @@ const mintAccount = await fetchMint(rpc, mintAddress);
 console.log({
   address: mintAccount.address,
   decimals: mintAccount.data.decimals,
-  supply: mintAccount.data.supply,
-  extensions: mintAccount.data.extensions,
+  supply: mintAccount.data.supply,${isToken2022 ? '\n  extensions: mintAccount.data.extensions,' : ''}
 });
 `;
 

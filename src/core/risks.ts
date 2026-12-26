@@ -151,6 +151,17 @@ export function analyzeRisks(
       checklist.push(
         `Compute the ${bps} bps withheld fee and call transferCheckedWithFee instead of plain transferChecked.`
       );
+    } else if (transferFee.newerTransferFee.transferFeeBasisPoints > 0) {
+      const nextBps = transferFee.newerTransferFee.transferFeeBasisPoints;
+      const nextPct = (nextBps / 100).toFixed(2);
+      findings.push({
+        id: 'transfer-fee-scheduled',
+        severity: 'high',
+        title: `Scheduled transfer fee increase (${nextBps} bps / ${nextPct}% at epoch ${transferFee.newerTransferFee.epoch.toString()})`,
+        detail: `Current fee is 0 bps, but a non-zero fee is already scheduled to activate at epoch ${transferFee.newerTransferFee.epoch.toString()}.`,
+        mitigation:
+          'Switch to getTransferCheckedWithFeeInstruction ahead of the activation epoch to prevent transfer reverts.',
+      });
     } else if (transferFee.transferFeeConfigAuthority) {
       findings.push({
         id: 'transfer-fee-dormant',
@@ -221,9 +232,31 @@ export function analyzeRisks(
     findings.push({
       id: 'scaled-ui',
       severity: 'medium',
-      title: `Scaled UI Amount active (multiplier: ${scaledUi.multiplier})`,
+      title: `Scaled UI Amount active (effective multiplier: ${scaledUi.effectiveMultiplier})`,
       detail: 'Raw base units do not map 1:1 to display balances when the multiplier changes from 1.',
-      mitigation: 'Multiply raw balances by the ScaledUiAmount multiplier for UI display only; send raw amounts on-chain.',
+      mitigation: 'Multiply raw balances by the effective ScaledUiAmount multiplier for UI display only; send raw amounts on-chain.',
+    });
+  }
+
+  const confidentialFee = getExtension(mint, 'confidentialTransferFeeConfig');
+  if (confidentialFee && (confidentialFee.authority || confidentialFee.harvestToMintEnabled)) {
+    findings.push({
+      id: 'confidential-transfer-fee',
+      severity: 'medium',
+      title: 'Confidential Transfer Fee configuration present',
+      detail: `Harvest to mint enabled: ${confidentialFee.harvestToMintEnabled}. Authority: ${confidentialFee.authority ?? 'none'}.`,
+      mitigation: 'Track encrypted withheld fees separately when supporting confidential transfers.',
+    });
+  }
+
+  const permissionedBurn = getExtension(mint, 'permissionedBurn');
+  if (permissionedBurn?.authority) {
+    findings.push({
+      id: 'permissioned-burn',
+      severity: 'medium',
+      title: 'Permissioned Burn authority active',
+      detail: `Authority ${permissionedBurn.authority} is required to authorize burns on this mint.`,
+      mitigation: 'Include the configured permissioned burn authority in burn workflows.',
     });
   }
 

@@ -100,6 +100,7 @@ export interface ScaledUiAmountData {
   multiplier: number;
   newMultiplierEffectiveTimestamp: bigint;
   newMultiplier: number;
+  effectiveMultiplier: number;
 }
 
 export interface PausableData {
@@ -108,6 +109,13 @@ export interface PausableData {
 }
 
 export interface ConfidentialMintBurnData {
+  confidentialSupplyHex: string;
+  decryptableSupplyHex: string;
+  supplyElgamalPubkeyHex: string | null;
+  pendingBurnHex: string;
+}
+
+export interface PermissionedBurnData {
   authority: string | null;
 }
 
@@ -128,6 +136,7 @@ export type DecodedExtensionPayload =
   | { kind: 'confidentialMintBurn'; data: ConfidentialMintBurnData }
   | { kind: 'scaledUiAmountConfig'; data: ScaledUiAmountData }
   | { kind: 'pausableConfig'; data: PausableData }
+  | { kind: 'permissionedBurn'; data: PermissionedBurnData }
   | { kind: 'unknown'; data: { note: string } };
 
 export interface DecodedExtension {
@@ -253,17 +262,14 @@ function decodeExtensionPayload(
       const withheldAmount = view.getBigUint64(64, true);
       const olderTransferFee = decodeTransferFeeEpoch(view, 72);
       const newerTransferFee = decodeTransferFeeEpoch(view, 90);
-      const useNewer =
-        currentEpoch === null
-          ? newerTransferFee.epoch <= BigInt(Number.MAX_SAFE_INTEGER)
-          : BigInt(currentEpoch) >= newerTransferFee.epoch;
-      // When epoch is unknown, prefer newer fee if epoch <= older or display newer as pending/active.
       const activeFee =
         currentEpoch !== null
-          ? useNewer
+          ? BigInt(currentEpoch) >= newerTransferFee.epoch
             ? newerTransferFee
             : olderTransferFee
-          : newerTransferFee;
+          : newerTransferFee.epoch <= olderTransferFee.epoch
+            ? newerTransferFee
+            : olderTransferFee;
       return {
         kind: 'transferFeeConfig',
         data: {
@@ -419,17 +425,37 @@ function decodeExtensionPayload(
         },
       };
 
-    case 24:
+    case 24: {
+      // ConfidentialMintBurn (196 bytes):
+      // confidential_supply (64B) | decryptable_supply (36B) | supply_elgamal_pubkey (32B) | pending_burn (64B)
+      const confidentialSupplyHex = slice.length >= 64 ? bytesToHex(slice.subarray(0, 64)) : bytesToHex(slice);
+      const decryptableSupplyHex = slice.length >= 100 ? bytesToHex(slice.subarray(64, 100)) : '';
+      const supplyElgamalPubkeyHex =
+        slice.length >= 132 && !isZeroBytes(slice, 100, 32)
+          ? bytesToHex(slice.subarray(100, 132))
+          : null;
+      const pendingBurnHex = slice.length >= 196 ? bytesToHex(slice.subarray(132, 196)) : '';
       return {
         kind: 'confidentialMintBurn',
-        data: { authority: slice.length >= 32 ? decodeOptionalPubkey(slice, 0) : null },
+        data: {
+          confidentialSupplyHex,
+          decryptableSupplyHex,
+          supplyElgamalPubkeyHex,
+          pendingBurnHex,
+        },
       };
+    }
 
     case 25: {
       const authority = decodeOptionalPubkey(slice, 0);
       const multiplier = view.getFloat64(32, true);
       const newMultiplierEffectiveTimestamp = view.getBigInt64(40, true);
       const newMultiplier = view.getFloat64(48, true);
+      const nowSec = BigInt(Math.floor(Date.now() / 1000));
+      const effectiveMultiplier =
+        newMultiplierEffectiveTimestamp > 0n && nowSec >= newMultiplierEffectiveTimestamp
+          ? newMultiplier
+          : multiplier;
       return {
         kind: 'scaledUiAmountConfig',
         data: {
@@ -437,6 +463,7 @@ function decodeExtensionPayload(
           multiplier,
           newMultiplierEffectiveTimestamp,
           newMultiplier,
+          effectiveMultiplier,
         },
       };
     }
@@ -447,6 +474,14 @@ function decodeExtensionPayload(
       return {
         kind: 'pausableConfig',
         data: { authority, paused },
+      };
+    }
+
+    case 28: {
+      // PermissionedBurn (32 bytes): OptionalNonZeroPubkey authority
+      return {
+        kind: 'permissionedBurn',
+        data: { authority: slice.length >= 32 ? decodeOptionalPubkey(slice, 0) : null },
       };
     }
 
